@@ -2,7 +2,7 @@
  * Linkbio - Client-side Script
  * 
  * 主な機能:
- * 1. 全画面クリック遷移 (body[data-click-anywhere-url] が指定されている場合)
+ * 1. 全画面クリック＆スクロール操作で即座に指定URLへ遷移 (body[data-click-anywhere-url] 指定時)
  * 2. リンククリックイベントの計測 (GoatCounter等と連携、表示中テーマも記録)
  * 3. 画像読み込みエラー時の自動フォールバック処理
  */
@@ -27,24 +27,37 @@
   }
 
   /**
-   * 画面のどこをクリックしても指定URLへ遷移させる処理
-   * - 最前面のネイティブ <a> オーバーレイ (.click-anywhere-overlay) のクリック時は
-   *   計測のみ送信してブラウザ標準の遷移（ユニバーサルリンク等含む）に任せる
-   * - 万が一オーバーレイ以外が押された場合もフォールバックで確実に遷移
+   * 画面のどこをクリックしても・スクロールしようとしても即座に指定URLへ遷移させる処理
    */
   function initClickAnywhere() {
     if (!document.body) return;
     var targetUrl = document.body.getAttribute('data-click-anywhere-url');
     if (!targetUrl || targetUrl === '#') return;
 
+    document.documentElement.classList.add('is-click-anywhere');
     document.body.classList.add('is-click-anywhere');
     var profileId = document.body.getAttribute('data-profile-id') || 'unknown';
     var isNavigating = false;
+
+    function triggerRedirect(reason, e) {
+      if (e && e.cancelable) e.preventDefault();
+      if (e) e.stopPropagation();
+      if (isNavigating) return;
+
+      isNavigating = true;
+      trackClickEvent(profileId, reason, targetUrl, 0);
+      window.location.href = targetUrl;
+    }
 
     var overlay = document.querySelector('.click-anywhere-overlay');
     if (overlay) {
       overlay.addEventListener('click', function (e) {
         if (typeof e.button === 'number' && e.button !== 0) return;
+        if (isNavigating) {
+          e.preventDefault();
+          return;
+        }
+        isNavigating = true;
         trackClickEvent(profileId, 'click-anywhere', targetUrl, 0);
       });
     }
@@ -58,17 +71,81 @@
         }
         // 右クリック・中クリック等は除外
         if (typeof e.button === 'number' && e.button !== 0) return;
-        if (isNavigating) {
-          e.preventDefault();
+        triggerRedirect('click-anywhere', e);
+      },
+      true
+    );
+
+    // PCのホイール／トラックパッドでのスクロール操作で即遷移
+    window.addEventListener(
+      'wheel',
+      function (e) {
+        triggerRedirect('scroll-wheel', e);
+      },
+      { passive: false, capture: true }
+    );
+
+    // スマホのスワイプ／スクロール操作を禁止しつつ指が動いたら即遷移
+    var touchStartX = null;
+    var touchStartY = null;
+
+    document.addEventListener(
+      'touchstart',
+      function (e) {
+        if (e.touches && e.touches.length > 0) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      },
+      { passive: true, capture: true }
+    );
+
+    document.addEventListener(
+      'touchmove',
+      function (e) {
+        if (e.cancelable) e.preventDefault();
+        if (touchStartX === null || touchStartY === null || !e.touches || !e.touches.length) {
+          triggerRedirect('scroll-touch', e);
           return;
         }
+        var dx = Math.abs(e.touches[0].clientX - touchStartX);
+        var dy = Math.abs(e.touches[0].clientY - touchStartY);
+        if (dx >= 6 || dy >= 6) {
+          triggerRedirect('scroll-touch', e);
+        }
+      },
+      { passive: false, capture: true }
+    );
 
-        e.preventDefault();
-        e.stopPropagation();
-        isNavigating = true;
+    // 万が一スクロールイベントが発生した場合も即遷移
+    window.addEventListener(
+      'scroll',
+      function (e) {
+        if (window.scrollX !== 0 || window.scrollY !== 0) {
+          window.scrollTo(0, 0);
+        }
+        triggerRedirect('scroll-event', e);
+      },
+      { passive: false, capture: true }
+    );
 
-        trackClickEvent(profileId, 'click-anywhere', targetUrl, 0);
-        window.location.href = targetUrl;
+    // キーボードの矢印キー・Space・PageUp/PageDownでのスクロール操作でも即遷移
+    var scrollKeys = {
+      ArrowDown: true,
+      ArrowUp: true,
+      PageDown: true,
+      PageUp: true,
+      Space: true,
+      ' ': true,
+      Home: true,
+      End: true
+    };
+    window.addEventListener(
+      'keydown',
+      function (e) {
+        if (scrollKeys[e.key] || scrollKeys[e.code]) {
+          triggerRedirect('scroll-key', e);
+        }
       },
       true
     );
@@ -141,7 +218,7 @@
    * 画像読み込み失敗時のフォールバック処理
    */
   function initImageFallbacks() {
-    var images = document.querySelectorAll('.link-image, .profile-avatar, .news-hero-image');
+    var images = document.querySelectorAll('.link-image, .profile-avatar, .news-hero-image, .gf-preview-image');
     images.forEach(function (img) {
       if (img.complete && img.naturalWidth === 0) {
         handleImageError(img);
@@ -154,7 +231,7 @@
   }
 
   function handleImageError(img) {
-    var wrapper = img.closest('.link-image-wrapper, .news-hero-image-wrap') || img.parentElement;
+    var wrapper = img.closest('.link-image-wrapper, .news-hero-image-wrap, .gf-preview-media') || img.parentElement;
     if (wrapper) {
       wrapper.classList.add('is-fallback');
     }

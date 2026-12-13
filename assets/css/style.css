@@ -106,6 +106,21 @@ body.is-click-anywhere * {
   cursor: pointer;
 }
 
+/* 全画面クリック・スクロール禁止＆スクロール操作時の即遷移ロック */
+html.is-click-anywhere,
+html.is-click-anywhere body,
+body.is-click-anywhere {
+  overflow: hidden !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  width: 100% !important;
+  position: fixed !important;
+  inset: 0 !important;
+  touch-action: none !important;
+  overscroll-behavior: none !important;
+}
+
 /* 画面のどこを押しても確実にリンク遷移させる全画面透明リンクオーバーレイ */
 .click-anywhere-overlay {
   position: fixed;
@@ -125,11 +140,18 @@ body.is-click-anywhere * {
   width: 100%;
 }
 
-html[data-active-theme="card"] .theme-view-news {
+html[data-active-theme="card"] .theme-view-news,
+html[data-active-theme="card"] .theme-view-gofile {
   display: none !important;
 }
 
-html[data-active-theme="news"] .theme-view-card {
+html[data-active-theme="news"] .theme-view-card,
+html[data-active-theme="news"] .theme-view-gofile {
+  display: none !important;
+}
+
+html[data-active-theme="gofile"] .theme-view-card,
+html[data-active-theme="gofile"] .theme-view-news {
   display: none !important;
 }
 

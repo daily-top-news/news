@@ -6,7 +6,7 @@
  * 
  * 主な機能:
  * - CSS / JS のインライン埋め込み＋画像プリロードによる超高速表示
- * - デュアルデザイン（card / news）の URL パラメータ (?t=news / ?t=card / ?t=random) 切替＆A/Bテスト
+ * - トリプルデザイン（card / news / gofile）の URL パラメータ (?t=news / ?t=card / ?t=gofile / ?t=random) 切替＆A/Bテスト
  * - ビルド時の画像リンク切れ・設定不備の自動チェック
  * - 公開URL一覧の出力（SNS投稿コピペ用）
  */
@@ -20,13 +20,15 @@ const CONFIG_PATH = path.join(ROOT_DIR, 'config.js');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const TEMPLATE_PROFILE_PATH = path.join(ROOT_DIR, 'template.html');
 const TEMPLATE_NEWS_PATH = path.join(ROOT_DIR, 'template-news.html');
+const TEMPLATE_GOFILE_PATH = path.join(ROOT_DIR, 'template-gofile.html');
 const TEMPLATE_INDEX_PATH = path.join(ROOT_DIR, 'template-index.html');
 const TEMPLATE_404_PATH = path.join(ROOT_DIR, '404.html');
 const STYLE_CARD_PATH = path.join(ROOT_DIR, 'assets', 'css', 'style.css');
 const STYLE_NEWS_PATH = path.join(ROOT_DIR, 'assets', 'css', 'news.css');
+const STYLE_GOFILE_PATH = path.join(ROOT_DIR, 'assets', 'css', 'gofile.css');
 const SCRIPT_MAIN_PATH = path.join(ROOT_DIR, 'assets', 'js', 'main.js');
 
-const VALID_THEMES = new Set(['card', 'news', 'random']);
+const VALID_THEMES = new Set(['card', 'news', 'gofile', 'random']);
 
 /**
  * HTML特殊文字のエスケープ（XSS対策）
@@ -129,11 +131,21 @@ function formatNewsDate(date) {
 }
 
 /**
- * 描画前テーマ決定スクリプトを生成（URLパラメータ ?t=news / ?t=card / ?t=random & ハッシュ #news 等対応）
+ * Gofileテーマ用の日付フォーマット (YYYY/MM/DD)
+ */
+function formatGofileDate(date) {
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  return `${yyyy}/${mm}/${dd}`;
+}
+
+/**
+ * 描画前テーマ決定スクリプトを生成（URLパラメータ ?t=news / ?t=card / ?t=gofile / ?t=random & ハッシュ #gofile 等対応）
  */
 function createThemeInitScript(defaultPageTheme) {
   const safeDefault = VALID_THEMES.has(defaultPageTheme) ? defaultPageTheme : 'card';
-  return `<script>(function(){var d=${JSON.stringify(safeDefault)},q="";try{var s=location.search||"";if(typeof URLSearchParams==="function"){var p=new URLSearchParams(s);q=(p.get("t")||p.get("theme")||"").toLowerCase();}if(!q){var m1=s.match(/[?&](?:t|theme)=([^&#]+)/i);if(m1)q=decodeURIComponent(m1[1]).toLowerCase();}if(!q&&location.hash){var h=location.hash.replace(/^#/,"").toLowerCase();var m2=h.match(/^(?:(?:t|theme)=)?(news|card|random)$/);if(m2)q=m2[1];}}catch(e){}var mode=(q==="news"||q==="card"||q==="random")?q:d;var t=(mode==="random")?(Math.random()<0.5?"news":"card"):mode;document.documentElement.setAttribute("data-active-theme",t);})();</script>`;
+  return `<script>(function(){var d=${JSON.stringify(safeDefault)},q="";try{var s=location.search||"";if(typeof URLSearchParams==="function"){var p=new URLSearchParams(s);q=(p.get("t")||p.get("theme")||"").toLowerCase();}if(!q){var m1=s.match(/[?&](?:t|theme)=([^&#]+)/i);if(m1)q=decodeURIComponent(m1[1]).toLowerCase();}if(!q&&location.hash){var h=location.hash.replace(/^#/,"").toLowerCase();var m2=h.match(/^(?:(?:t|theme)=)?(news|card|gofile|random)$/);if(m2)q=m2[1];}}catch(e){}var mode=(q==="news"||q==="card"||q==="gofile"||q==="random")?q:d;var list=["card","news","gofile"];var t=(mode==="random")?list[Math.floor(Math.random()*3)]:mode;document.documentElement.setAttribute("data-active-theme",t);})();</script>`;
 }
 
 /**
@@ -187,15 +199,17 @@ function build() {
   // 2. テンプレート・CSS・JSの読み込み（インライン化用）
   const templateProfile = fs.readFileSync(TEMPLATE_PROFILE_PATH, 'utf-8');
   const templateNews = fs.existsSync(TEMPLATE_NEWS_PATH) ? fs.readFileSync(TEMPLATE_NEWS_PATH, 'utf-8') : '';
+  const templateGofile = fs.existsSync(TEMPLATE_GOFILE_PATH) ? fs.readFileSync(TEMPLATE_GOFILE_PATH, 'utf-8') : '';
   const templateIndex = fs.readFileSync(TEMPLATE_INDEX_PATH, 'utf-8');
   const template404 = fs.existsSync(TEMPLATE_404_PATH) ? fs.readFileSync(TEMPLATE_404_PATH, 'utf-8') : '';
 
   const rawCardCss = fs.existsSync(STYLE_CARD_PATH) ? fs.readFileSync(STYLE_CARD_PATH, 'utf-8') : '';
   const rawNewsCss = fs.existsSync(STYLE_NEWS_PATH) ? fs.readFileSync(STYLE_NEWS_PATH, 'utf-8') : '';
+  const rawGofileCss = fs.existsSync(STYLE_GOFILE_PATH) ? fs.readFileSync(STYLE_GOFILE_PATH, 'utf-8') : '';
   const rawMainJs = fs.existsSync(SCRIPT_MAIN_PATH) ? fs.readFileSync(SCRIPT_MAIN_PATH, 'utf-8') : '';
 
   const minifiedCardCss = minifyCss(rawCardCss);
-  const minifiedDualCss = minifyCss(`${rawCardCss}\n${rawNewsCss}`);
+  const minifiedAllCss = minifyCss(`${rawCardCss}\n${rawNewsCss}\n${rawGofileCss}`);
   const inlineMainJs = prepareInlineJs(rawMainJs);
 
   // 3. dist ディレクトリの初期化
@@ -230,7 +244,7 @@ function build() {
   const siteDescription = escapeHtml((config.site && config.site.defaultDescription) || 'プロフィールリンク集');
   const rawDefaultTheme = ((config.site && config.site.defaultTheme) || 'card').toLowerCase();
   if (!VALID_THEMES.has(rawDefaultTheme)) {
-    warnings.push(`[サイト設定] site.defaultTheme "${rawDefaultTheme}" は無効です ("card" / "news" / "random" を指定してください)。`);
+    warnings.push(`[サイト設定] site.defaultTheme "${rawDefaultTheme}" は無効です ("card" / "news" / "gofile" / "random" を指定してください)。`);
   }
   const defaultTheme = VALID_THEMES.has(rawDefaultTheme) ? rawDefaultTheme : 'card';
 
@@ -300,13 +314,16 @@ function build() {
     if (page.news && page.news.heroImage) {
       checkLocalAssetExists(page.news.heroImage, `pages.${pageKey}.news.heroImage`, warnings);
     }
+    if (page.gofile && page.gofile.previewImage) {
+      checkLocalAssetExists(page.gofile.previewImage, `pages.${pageKey}.gofile.previewImage`, warnings);
+    }
 
     const rawPageTheme = ((page.theme || defaultTheme) || 'card').toLowerCase();
     if (!VALID_THEMES.has(rawPageTheme)) {
-      warnings.push(`[テーマ設定] pages.${pageKey}.theme "${rawPageTheme}" は無効です ("card" / "news" / "random")。card を使用します。`);
+      warnings.push(`[テーマ設定] pages.${pageKey}.theme "${rawPageTheme}" は無効です ("card" / "news" / "gofile" / "random")。card を使用します。`);
     }
     const pageTheme = VALID_THEMES.has(rawPageTheme) ? rawPageTheme : 'card';
-    const initialTheme = pageTheme === 'news' ? 'news' : 'card';
+    const initialTheme = (pageTheme === 'news' || pageTheme === 'gofile') ? pageTheme : 'card';
 
     const relativeRoot = '../'; // /pageKey/ からの相対ルートパス
     const name = escapeHtml(page.name || pageKey);
@@ -315,6 +332,9 @@ function build() {
 
     // 全画面クリック遷移属性＆ネイティブ <a> オーバーレイ
     const clickAnywhereUrl = resolveClickAnywhereUrl(page);
+    const clickAnywhereHtmlClass = clickAnywhereUrl
+      ? ' class="is-click-anywhere"'
+      : '';
     const clickAnywhereAttr = clickAnywhereUrl
       ? `data-click-anywhere-url="${escapeHtml(clickAnywhereUrl)}"`
       : '';
@@ -522,10 +542,80 @@ function build() {
       : '';
 
     // ----------------------------------------------------------------
-    // C. ファーストビュー画像のプリロードタグ生成（重複除去）
+    // C. Gofile風デザイン用 HTML 生成（全ページに内包し ?t=gofile で即切替可能）
+    // ----------------------------------------------------------------
+    const gofileOpt = page.gofile || {};
+    const gofileBrandName = escapeHtml(gofileOpt.brandName || 'Gofile');
+    const gofileFolderName = escapeHtml(gofileOpt.folderName || page.name || pageKey);
+    const gofileItemCount = escapeHtml(
+      gofileOpt.itemCount || `${Math.max(links.length, 1)} item${links.length > 1 ? 's' : ''}`
+    );
+    const gofileTotalSize = escapeHtml(gofileOpt.totalSize || '48.6 MB');
+    const gofileDownloads = escapeHtml(String(gofileOpt.downloads || '1,842'));
+    const gofileCreatedAt = escapeHtml(gofileOpt.createdAt || formatGofileDate(buildDate));
+    const gofileDownloadLabel = escapeHtml(gofileOpt.downloadLabel || 'Download All');
+    const gofileFileExt = escapeHtml(gofileOpt.fileExt || 'MP4');
+    const gofileQuality = escapeHtml(gofileOpt.quality || '1080p HD');
+
+    const rawGofilePreviewImg =
+      gofileOpt.previewImage ||
+      (links[0] && links[0].image) ||
+      (page.og && page.og.image) ||
+      'images/links/default.png';
+    const gofilePreviewImageSrc = resolveAssetPath(rawGofilePreviewImg, relativeRoot);
+
+    const fileEntries = links.length > 0
+      ? links
+      : [{ title: `${pageKey}_video.mp4`, url: primaryLinkUrl, image: rawGofilePreviewImg }];
+
+    const primaryFileEntry = fileEntries[0];
+    const gofilePrimaryFileName = escapeHtml(
+      gofileOpt.fileName ||
+      primaryFileEntry.fileName ||
+      `${pageKey}_video.mp4`
+    );
+
+    const extraFiles = fileEntries.slice(1);
+    const gofileExtraFilesHtml = extraFiles.length > 0
+      ? `<div class="gf-extra-list">\n${extraFiles
+          .map((link, idx) => {
+            const safeUrl = sanitizeUrl(link.url || primaryLinkUrl);
+            const fname = escapeHtml(link.fileName || link.title || `${pageKey}_part${idx + 2}.mp4`);
+            const fsize = escapeHtml(link.fileSize || '24.8 MB');
+            return `        <a href="${escapeHtml(safeUrl)}" class="gf-extra-row" target="_blank" rel="noopener noreferrer">
+          <div class="gf-extra-left">
+            <span class="gf-meta-ext">${escapeHtml(link.fileExt || gofileOpt.fileExt || 'MP4')}</span>
+            <span class="gf-extra-name">${fname}</span>
+          </div>
+          <span style="color: var(--gf-text-sub);">${fsize}</span>
+        </a>`;
+          })
+          .join('\n')}\n      </div>`
+      : '';
+
+    const gofileViewHtml = templateGofile
+      ? templateGofile
+          .replace(/{{primaryLinkUrl}}/g, escapeHtml(primaryLinkUrl))
+          .replace(/{{gofileBrandName}}/g, gofileBrandName)
+          .replace(/{{gofileFolderName}}/g, gofileFolderName)
+          .replace(/{{gofileItemCount}}/g, gofileItemCount)
+          .replace(/{{gofileTotalSize}}/g, gofileTotalSize)
+          .replace(/{{gofileDownloads}}/g, gofileDownloads)
+          .replace(/{{gofileCreatedAt}}/g, gofileCreatedAt)
+          .replace(/{{gofileDownloadLabel}}/g, gofileDownloadLabel)
+          .replace(/{{gofilePreviewImageSrc}}/g, escapeHtml(gofilePreviewImageSrc))
+          .replace(/{{gofileFileExt}}/g, gofileFileExt)
+          .replace(/{{gofileQuality}}/g, gofileQuality)
+          .replace(/{{gofilePrimaryFileName}}/g, gofilePrimaryFileName)
+          .replace(/{{gofileExtraFilesHtml}}/g, gofileExtraFilesHtml)
+      : '';
+
+    // ----------------------------------------------------------------
+    // D. ファーストビュー画像のプリロードタグ生成（重複除去）
     // ----------------------------------------------------------------
     const preloadSet = new Set();
     if (newsHeroImageSrc) preloadSet.add(newsHeroImageSrc);
+    if (gofilePreviewImageSrc) preloadSet.add(gofilePreviewImageSrc);
     if (links[0] && links[0].image) preloadSet.add(resolveAssetPath(links[0].image, relativeRoot));
     if (profileImageSrc) preloadSet.add(profileImageSrc);
 
@@ -534,12 +624,18 @@ function build() {
       .join('\n  ');
 
     // ページタイトル・インラインCSS・テーマ初期化スクリプト
-    const pageTitle = pageTheme === 'news' ? `${name} - ${newsMediaName}` : `${name} - ${siteTitle}`;
-    const pageInlineCss = cardBgCss ? `${minifiedDualCss}${cardBgCss}` : minifiedDualCss;
+    let pageTitle = `${name} - ${siteTitle}`;
+    if (pageTheme === 'news') {
+      pageTitle = `${name} - ${newsMediaName}`;
+    } else if (pageTheme === 'gofile') {
+      pageTitle = `${gofileFolderName} - ${gofileBrandName}`;
+    }
+    const pageInlineCss = cardBgCss ? `${minifiedAllCss}${cardBgCss}` : minifiedAllCss;
     const themeInitScript = createThemeInitScript(pageTheme);
 
     const outputHtml = templateProfile
       .replace(/{{initialTheme}}/g, initialTheme)
+      .replace(/{{clickAnywhereHtmlClass}}/g, clickAnywhereHtmlClass)
       .replace(/{{pageTitle}}/g, pageTitle)
       .replace(/{{pageDescription}}/g, ogDescription)
       .replace(/{{canonicalUrl}}/g, escapeHtml(canonicalUrl))
@@ -562,6 +658,7 @@ function build() {
       .replace(/{{bioHtml}}/g, bioHtml)
       .replace(/{{linksHtml}}/g, linksHtml)
       .replace(/{{newsViewHtml}}/g, newsViewHtml)
+      .replace(/{{gofileViewHtml}}/g, gofileViewHtml)
       .replace(/{{autoRedirectTag}}/g, '');
 
     fs.writeFileSync(path.join(pageDir, 'index.html'), outputHtml, 'utf-8');
@@ -621,6 +718,9 @@ function build() {
   const defaultOg = (config.site && config.site.defaultOgImage) || 'images/og/default.png';
   const defaultOgFull = isExternalUrl(defaultOg) || !siteUrl ? defaultOg : `${siteUrl}/${defaultOg.replace(/^\/+/, '')}`;
   const portalClickAnywhereUrl = isGlobalClickAnywhereEnabled ? sanitizeUrl(defaultClickAnywhereUrl) : '';
+  const portalClickAnywhereHtmlClass = portalClickAnywhereUrl && portalClickAnywhereUrl !== '#'
+    ? ' class="is-click-anywhere"'
+    : '';
   const portalClickAnywhereAttr = portalClickAnywhereUrl && portalClickAnywhereUrl !== '#'
     ? `data-click-anywhere-url="${escapeHtml(portalClickAnywhereUrl)}"`
     : '';
@@ -629,6 +729,7 @@ function build() {
     : '';
 
   const portalHtml = templateIndex
+    .replace(/{{clickAnywhereHtmlClass}}/g, portalClickAnywhereHtmlClass)
     .replace(/{{siteTitle}}/g, siteTitle)
     .replace(/{{siteDescription}}/g, siteDescription)
     .replace(/{{canonicalUrl}}/g, siteUrl ? `${siteUrl}/` : './')
@@ -671,6 +772,7 @@ function build() {
   if (publishedPages.length > 0) {
     const sampleUrl = publishedPages[0].url;
     console.log(`   - ネットニュース風 : ${sampleUrl}?t=news`);
+    console.log(`   - Gofile風         : ${sampleUrl}?t=gofile`);
     console.log(`   - 従来カード風     : ${sampleUrl}?t=card`);
     console.log(`   - ランダムA/Bテスト: ${sampleUrl}?t=random`);
   }

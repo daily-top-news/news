@@ -1,0 +1,699 @@
+/**
+ * Linkbio - Gofile.io Theme Stylesheet (gofile.css)
+ *
+ * 実サイトの Gofile.io (gofile.io/d/...) に忠実なダークグレー基調の
+ * クラウドドライブ / ファイルマネージャー風UI。
+ * - PC: 左サイドバー + 右メインコンテンツの2ペイン構成
+ * - スマホ: コンパクトな1画面構成（スクロールロック下でもPlay/Downloadが収まる設計）
+ */
+
+:root {
+  --gf-bg: #111827;
+  --gf-sidebar: #0d1320;
+  --gf-surface: #1f2937;
+  --gf-surface-2: #273244;
+  --gf-border: #2a3444;
+  --gf-border-strong: #374151;
+
+  --gf-text: #f3f4f6;
+  --gf-text-sub: #9ca3af;
+  --gf-text-muted: #6b7280;
+
+  --gf-blue: #3b82f6;
+  --gf-blue-btn: #2563eb;
+  --gf-blue-hover: #1d4ed8;
+  --gf-green: #22c55e;
+  --gf-amber: #fbbf24;
+  --gf-radius: 8px;
+}
+
+html[data-active-theme="gofile"] body {
+  min-height: 100vh;
+  background-color: var(--gf-bg);
+  color: var(--gf-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  display: block;
+}
+
+.theme-view-gofile a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gf-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  background-color: var(--gf-bg);
+}
+
+/* ====================================================================
+ * デスクトップ左サイドバー (>= 900px)
+ * ==================================================================== */
+.gf-sidebar {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .gf-sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background-color: var(--gf-sidebar);
+    border-right: 1px solid var(--gf-border);
+    padding: 1rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+  }
+}
+
+.gf-sidebar-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.25rem 0.35rem;
+}
+
+.gf-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: var(--gf-blue);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.gf-logo-mark svg {
+  width: 17px;
+  height: 17px;
+}
+
+.gf-brand-text {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.gf-upload-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  background-color: var(--gf-blue-btn);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+.gf-upload-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gf-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.gf-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.52rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--gf-text-sub);
+}
+
+.gf-nav-link svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.gf-nav-link.is-active {
+  background-color: var(--gf-surface);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.gf-sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--gf-border);
+  font-size: 0.72rem;
+  color: var(--gf-text-muted);
+}
+
+.gf-sidebar-server {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--gf-text-sub);
+}
+
+.gf-server-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--gf-green);
+}
+
+/* ====================================================================
+ * 右メインペイン & モバイルヘッダー
+ * ==================================================================== */
+.gf-main-pane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gf-mobile-header {
+  height: 50px;
+  background-color: var(--gf-sidebar);
+  border-bottom: 1px solid var(--gf-border);
+  padding: 0 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+@media (min-width: 900px) {
+  .gf-mobile-header {
+    display: none;
+  }
+}
+
+.gf-mobile-header-left,
+.gf-mobile-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gf-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--gf-text-sub);
+}
+
+.gf-icon-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.gf-mobile-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background-color: var(--gf-blue-btn);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.34rem 0.65rem;
+  border-radius: 6px;
+}
+
+.gf-mobile-upload svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ====================================================================
+ * コンテンツエリア (スマホでも1画面に収まる密度)
+ * ==================================================================== */
+.gf-content {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+@media (min-width: 900px) {
+  .gf-content {
+    padding: 1.35rem 1.75rem 1.5rem;
+    gap: 0.9rem;
+  }
+}
+
+/* フォルダヘッダー */
+.gf-folder-header {
+  background-color: var(--gf-surface);
+  border: 1px solid var(--gf-border-strong);
+  border-radius: var(--gf-radius);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+@media (min-width: 720px) {
+  .gf-folder-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.1rem;
+  }
+}
+
+.gf-folder-info {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.gf-folder-badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  background-color: rgba(251, 191, 36, 0.12);
+  color: var(--gf-amber);
+  flex-shrink: 0;
+}
+
+.gf-folder-badge-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.gf-folder-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.gf-folder-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.gf-folder-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 720px) {
+  .gf-folder-title {
+    font-size: 1.08rem;
+  }
+}
+
+.gf-public-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #86efac;
+  background-color: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  padding: 0.08rem 0.42rem;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.gf-folder-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  color: var(--gf-text-sub);
+}
+
+.gf-folder-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.gf-btn-download-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex: 1;
+  background-color: var(--gf-blue-btn);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+}
+
+.gf-btn-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background-color: var(--gf-surface-2);
+  color: var(--gf-text);
+  border: 1px solid var(--gf-border-strong);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+}
+
+@media (min-width: 720px) {
+  .gf-btn-download-all {
+    flex: initial;
+  }
+}
+
+.gf-btn-download-all svg,
+.gf-btn-copy svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* スリムツールバー */
+.gf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.65rem;
+  background-color: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+}
+
+.gf-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.gf-checkbox {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  border: 1.5px solid var(--gf-text-muted);
+  background-color: transparent;
+  flex-shrink: 0;
+}
+
+.gf-search-input {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.76rem;
+  color: var(--gf-text-muted);
+}
+
+.gf-search-input svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.gf-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.gf-tool-chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--gf-text-sub);
+  background-color: var(--gf-surface-2);
+  border: 1px solid var(--gf-border-strong);
+  padding: 0.22rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* ====================================================================
+ * メインファイルカード (Gofile.io 実ページ風)
+ * ==================================================================== */
+.gf-item-card {
+  background-color: var(--gf-surface);
+  border: 1px solid var(--gf-border-strong);
+  border-radius: var(--gf-radius);
+  overflow: hidden;
+}
+
+.gf-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--gf-border);
+}
+
+.gf-item-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.gf-file-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gf-blue);
+  flex-shrink: 0;
+}
+
+.gf-file-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.gf-item-filename {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f9fafb;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gf-item-more {
+  color: var(--gf-text-sub);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.gf-item-more svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gf-preview-wrap {
+  display: block;
+  background-color: #030712;
+}
+
+.gf-preview-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 410px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gf-preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gf-preview-corner-tag {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background-color: rgba(17, 24, 39, 0.8);
+  color: #d1d5db;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.gf-preview-media.is-fallback .gf-preview-image {
+  display: none;
+}
+
+.gf-preview-media.is-fallback .image-fallback-icon {
+  display: flex;
+}
+
+.gf-item-bottom {
+  padding: 0.65rem 0.75rem;
+  border-top: 1px solid var(--gf-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+@media (min-width: 680px) {
+  .gf-item-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0.95rem;
+  }
+}
+
+.gf-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  color: var(--gf-text-sub);
+}
+
+.gf-meta-ext {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #93c5fd;
+  background-color: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 0.05rem 0.38rem;
+  border-radius: 4px;
+}
+
+.gf-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gf-btn-play,
+.gf-btn-file-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+}
+
+.gf-btn-play {
+  background-color: var(--gf-blue-btn);
+  color: #ffffff;
+}
+
+.gf-btn-file-dl {
+  background-color: var(--gf-surface-2);
+  color: #f9fafb;
+  border: 1px solid var(--gf-border-strong);
+}
+
+@media (min-width: 680px) {
+  .gf-btn-play,
+  .gf-btn-file-dl {
+    flex: initial;
+  }
+}
+
+.gf-btn-play svg,
+.gf-btn-file-dl svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 追加ファイル行 */
+.gf-extra-list {
+  background-color: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+  overflow: hidden;
+}
+
+.gf-extra-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--gf-border);
+  font-size: 0.8rem;
+}
+
+.gf-extra-row:last-child {
+  border-bottom: none;
+}
+
+.gf-extra-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.gf-extra-name {
+  color: var(--gf-text);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* コンパクトフッター */
+.gf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0;
+  font-size: 0.7rem;
+  color: var(--gf-text-muted);
+}

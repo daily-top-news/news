@@ -49,9 +49,10 @@ const config = {
     // サイト全体のデフォルトデザインテーマ
     // "card"  : 従来のプロフィールリンクカード風デザイン
     // "news"  : ネットニュース記事風デザイン
-    // "random": アクセスごとに card / news をランダム表示（A/Bテスト用）
-    // ※ 各ページ個別に theme: "news" / "card" / "random" を指定することもできます
-    // ※ 公開URLの末尾に ?t=news / ?t=card / ?t=random を付けて即時切替も可能です
+    // "gofile": Gofileファイル共有風デザイン
+    // "random": アクセスごとに card / news / gofile をランダム表示（A/Bテスト用）
+    // ※ 各ページ個別に theme: "news" / "gofile" / "card" / "random" を指定することもできます
+    // ※ 公開URLの末尾に ?t=news / ?t=gofile / ?t=card / ?t=random を付けて即時切替も可能です
     defaultTheme: "card",
 
     // 画面のどこをクリックしても指定URLへ飛ばす設定（従来デザイン・ニュース風デザイン両方に適用）
