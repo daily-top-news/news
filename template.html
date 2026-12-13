@@ -4,28 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{pageTitle}}</title>
-  <meta name="description" content="{{pageDescription}}">
-  <link rel="canonical" href="{{canonicalUrl}}">
+  {{headMetaTags}}
 
-  <!-- Open Graph / Facebook / Discord / LINE -->
-  <meta property="og:site_name" content="{{siteTitle}}">
-  <meta property="og:type" content="{{ogType}}">
-  <meta property="og:title" content="{{ogTitle}}">
-  <meta property="og:description" content="{{ogDescription}}">
-  <meta property="og:url" content="{{canonicalUrl}}">
-  <meta property="og:image" content="{{ogImage}}">
-  <meta property="og:image:alt" content="{{ogTitle}}">
-
-  <!-- Twitter / X Cards -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ogTitle}}">
-  <meta name="twitter:description" content="{{ogDescription}}">
-  <meta name="twitter:image" content="{{ogImage}}">
+  <!-- Theme-linked Dynamic Favicon (描画前テーマ決定スクリプトで自動切替) -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="{{initialFavicon}}">
 
   <!-- Image Preload (ファーストビュー超高速化) -->
   {{preloadTags}}
 
-  <!-- 描画前テーマ決定スクリプト (URLパラメータ ?t=news / ?t=card / ?t=random & A/Bテスト対応) -->
+  <!-- 描画前テーマ決定スクリプト (URLパラメータ ?t=news / ?t=card / ?t=gofile / ?t=random & A/Bテスト対応) -->
   {{themeInitScript}}
 
   <!-- Inline Stylesheet (外部CSSリクエスト削減による超高速表示) -->

@@ -55,10 +55,23 @@ const config = {
     // ※ 公開URLの末尾に ?t=news / ?t=gofile / ?t=card / ?t=random を付けて即時切替も可能です
     defaultTheme: "card",
 
-    // 画面のどこをクリックしても指定URLへ飛ばす設定（従来デザイン・ニュース風デザイン両方に適用）
+    // 画面のどこをクリックしても指定URLへ飛ばす設定（従来デザイン・ニュース風・Gofile風すべてに適用）
     clickAnywhere: {
       enabled: true,   // true: 画面のどこを押しても遷移 / false: 無効
       url: urls.tkl,   // 遷移先URL（urls.tkl）
+    },
+
+    // 新規ページ追加時の共通デフォルト（name と og.image だけ書いても自動補完されます）
+    pageDefaults: {
+      profileImage: "images/profile/default.png",
+      background: {
+        type: "color",
+        value: "#0f1115",
+      },
+      linkTitle: "こちらから見れます",
+      linkUrl: urls.tkl,
+      linkImage: "images/links/default.png",
+      linkDescription: "",
     },
   },
 
@@ -132,6 +145,16 @@ const config = {
         },
       ],
     },
+
+    // ----------------------------------------------------------------
+    // 【省力化の書き方例】新しいページは name と og.image だけで作成できます
+    // （profileImage / background / links は上の site.pageDefaults から自動補完）
+    // ----------------------------------------------------------------
+    // sample_page: {
+    //   name: "続きはこちらから",
+    //   og: { image: "images/og/default.png" },
+    //   // theme: "gofile", // "card" | "news" | "gofile" | "random" (省略時は defaultTheme)
+    // },
   },
 };
 
