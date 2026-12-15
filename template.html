@@ -12,7 +12,7 @@
   <!-- Image Preload (ファーストビュー超高速化) -->
   {{preloadTags}}
 
-  <!-- 描画前テーマ決定スクリプト (URLパラメータ ?t=news / ?t=card / ?t=gofile / ?t=random & A/Bテスト対応) -->
+  <!-- 描画前テーマ決定スクリプト (URLパラメータ ?t=news / ?t=card / ?t=random & A/Bテスト対応) -->
   {{themeInitScript}}
 
   <!-- Inline Stylesheet (外部CSSリクエスト削減による超高速表示) -->
@@ -50,11 +50,6 @@
   <!-- ネットニュース風デザイン (theme: news) -->
   <div class="theme-view theme-view-news">
     {{newsViewHtml}}
-  </div>
-
-  <!-- Gofile風デザイン (theme: gofile) -->
-  <div class="theme-view theme-view-gofile">
-    {{gofileViewHtml}}
   </div>
 
   <!-- 全画面クリック遷移オーバーレイ -->

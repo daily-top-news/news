@@ -140,18 +140,11 @@ body.is-click-anywhere {
   width: 100%;
 }
 
-html[data-active-theme="card"] .theme-view-news,
-html[data-active-theme="card"] .theme-view-gofile {
+html[data-active-theme="card"] .theme-view-news {
   display: none !important;
 }
 
-html[data-active-theme="news"] .theme-view-card,
-html[data-active-theme="news"] .theme-view-gofile {
-  display: none !important;
-}
-
-html[data-active-theme="gofile"] .theme-view-card,
-html[data-active-theme="gofile"] .theme-view-news {
+html[data-active-theme="news"] .theme-view-card {
   display: none !important;
 }
 

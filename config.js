@@ -46,13 +46,12 @@ const config = {
     // rootMode が "redirect" の場合に転送されるプロフィールのID
     defaultProfile: "videotwimg",
 
-    // サイト全体のデフォルトデザインテーマ
+    // サイト全体のデフォルトデザインテーマ（通常ページ用: card / news）
     // "card"  : 従来のプロフィールリンクカード風デザイン
     // "news"  : ネットニュース記事風デザイン
-    // "gofile": Gofileファイル共有風デザイン
-    // "random": アクセスごとに card / news / gofile をランダム表示（A/Bテスト用）
-    // ※ 各ページ個別に theme: "news" / "gofile" / "card" / "random" を指定することもできます
-    // ※ 公開URLの末尾に ?t=news / ?t=gofile / ?t=card / ?t=random を付けて即時切替も可能です
+    // "random": アクセスごとに card / news をランダム表示（A/Bテスト用）
+    // ※ Gofile風デザインは下の専用設定 (gofile) で分離管理されます（/gofile/・/gofile/1/ 等）
+    // ※ 公開URLの末尾に ?t=news / ?t=card / ?t=random を付けて即時切替も可能です
     defaultTheme: "card",
 
     // 画面のどこをクリックしても指定URLへ飛ばす設定（従来デザイン・ニュース風・Gofile風すべてに適用）
@@ -73,6 +72,22 @@ const config = {
       linkImage: "images/links/default.png",
       linkDescription: "",
     },
+  },
+
+  // ------------------------------------------------------------------
+  // Gofile風テーマ専用設定（card / news とは分離して管理）
+  // ------------------------------------------------------------------
+  // 公開URL:
+  //   /gofile/          ... Gofile本家同一OGP
+  //   /gofile/1/ 〜 /10/ ... 指定ファイル数に応じてOGP＆一覧が変化 (例: /gofile/3/)
+  gofile: {
+    enabled: true,
+    folderName: "続きはこちらから",
+    folderCode: "k9xR4m",
+    url: urls.tkl,
+    previewImage: "images/links/default.png",
+    fileCounts: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    downloads: "1,842",
   },
 
   // 定義したURL一覧
