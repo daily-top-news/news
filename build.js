@@ -164,6 +164,18 @@ function formatGofileDate(date) {
 }
 
 /**
+ * Gofile 本家UI風の日本語日時フォーマット (YYYY年MM月DD日 HH:MM)
+ */
+function formatGofileJaDateTime(date) {
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  const hh = String(date.getHours()).padStart(2, '0');
+  const mi = String(date.getMinutes()).padStart(2, '0');
+  return `${yyyy}年${mm}月${dd}日 ${hh}:${mi}`;
+}
+
+/**
  * MB単位のサイズを見やすい表記 (MB / GB) にフォーマット
  */
 function formatFileSizeMb(totalMb) {
@@ -281,13 +293,14 @@ function buildGofileHeadMetaTags({ canonicalUrl, fileCount, ogFolderName }) {
 /**
  * Gofileテーマ用のファイル一覧データと合計容量を生成
  */
-function generateGofileItems({ baseName, links, gofileCfg, primaryLinkUrl, countOverride }) {
+function generateGofileItems({ baseName, links, gofileCfg, primaryLinkUrl, countOverride, baseDate }) {
   const configuredLinks = Array.isArray(links) ? links : [];
   const defaultExt = gofileCfg.fileExt || 'MP4';
   const targetCount = (typeof countOverride === 'number' && countOverride >= 1)
     ? countOverride
     : Math.max(configuredLinks.length, 1);
 
+  const anchorDate = baseDate instanceof Date ? baseDate : new Date();
   const items = [];
   let totalMb = 0;
 
@@ -301,21 +314,22 @@ function generateGofileItems({ baseName, links, gofileCfg, primaryLinkUrl, count
     totalMb += parsedSize;
 
     let fileName = '';
-    if (i === 0) {
-      fileName = gofileCfg.fileName || (configuredLinks[0] && configuredLinks[0].fileName) || `${baseName}_video.mp4`;
+    if (i === 0 && gofileCfg.fileName) {
+      fileName = gofileCfg.fileName;
     } else if (configuredLinks[i] && configuredLinks[i].fileName) {
       fileName = configuredLinks[i].fileName;
-    } else if (configuredLinks[i] && configuredLinks[i].title && configuredLinks[i].title !== (configuredLinks[0] && configuredLinks[0].title)) {
-      fileName = configuredLinks[i].title;
     } else {
-      const num = String(i + 1).padStart(2, '0');
-      fileName = `${baseName}_${num}.mp4`;
+      fileName = `${i + 1}.mp4`;
     }
+
+    const itemDate = new Date(anchorDate.getTime() + (i + 1) * 19 * 60000);
+    const uploadedAt = (configuredLinks[i] && configuredLinks[i].uploadedAt) || formatGofileJaDateTime(itemDate);
 
     items.push({
       fileName,
       fileExt: src.fileExt || defaultExt,
       fileSize: (i === 0 && gofileCfg.fileSize) || (configuredLinks[i] && configuredLinks[i].fileSize) || formatFileSizeMb(parsedSize),
+      uploadedAt,
       safeUrl: sanitizeUrl((configuredLinks[i] && configuredLinks[i].url) || primaryLinkUrl),
     });
   }
@@ -528,35 +542,82 @@ function build() {
       'images/links/default.png';
     const previewImageSrc = resolveAssetPath(rawPreviewImg, relativeRoot);
 
-    const { items, totalSizeStr, itemCountStr } = generateGofileItems({
+    const { items, itemCountStr } = generateGofileItems({
       baseName,
       links,
       gofileCfg,
       primaryLinkUrl,
       countOverride: fileCountOverride,
+      baseDate: buildDate,
     });
 
-    const primaryItem = items[0];
-    const extraItems = items.slice(1);
-    const extraFilesHtml = extraItems.length > 0
-      ? `<div class="gf-extra-list">\n${extraItems
-          .map((item) => `        <a href="${escapeHtml(item.safeUrl)}" class="gf-extra-row" target="_blank" rel="noopener noreferrer">
-          <div class="gf-extra-left">
+    const folderCreatedAt = gofileCfg.createdAt || formatGofileJaDateTime(buildDate);
+    const gofileFileItemsHtml = items
+      .map((item, idx) => {
+        const previewBlock = idx < 3 && previewImageSrc
+          ? `\n          <div class="gf-preview-media">
+            <img src="${escapeHtml(previewImageSrc)}" alt="${escapeHtml(item.fileName)}" class="gf-preview-image" loading="${idx === 0 ? 'eager' : 'lazy'}" fetchpriority="${idx === 0 ? 'high' : 'auto'}" decoding="async">
+            <span class="image-fallback-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+          </div>`
+          : '';
+
+        return `      <article class="gf-file-entry">
+        <div class="gf-file-row">
+          <div class="gf-file-left">
             <span class="gf-checkbox" aria-hidden="true"></span>
-            <span class="gf-meta-ext">${escapeHtml(item.fileExt)}</span>
-            <span class="gf-extra-name">${escapeHtml(item.fileName)}</span>
+            <span class="gf-file-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2.5"/>
+                <polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <div class="gf-file-meta">
+              <div class="gf-file-name">${escapeHtml(item.fileName)}</div>
+              <div class="gf-file-sub">
+                <span class="gf-file-date">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                  </svg>
+                  <span>${escapeHtml(item.uploadedAt)}</span>
+                </span>
+                <span>${escapeHtml(item.fileSize)}</span>
+              </div>
+            </div>
           </div>
-          <div class="gf-extra-right">
-            <span>${escapeHtml(item.fileSize)}</span>
-            <span class="gf-extra-dl" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-4-4m4 4 4-4M4 18h16"/>
+          <div class="gf-file-actions">
+            <a href="${escapeHtml(item.safeUrl)}" class="gf-pill-btn" target="_blank" rel="noopener noreferrer">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/>
+                <circle cx="12" cy="12" r="2.5"/>
+              </svg>
+              <span>Preview</span>
+            </a>
+            <a href="${escapeHtml(item.safeUrl)}" class="gf-pill-btn" target="_blank" rel="noopener noreferrer">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <path d="M7 10l5 5 5-5"/>
+                <path d="M12 15V3"/>
+              </svg>
+              <span>Download</span>
+            </a>
+            <span class="gf-dots-btn" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="5" r="1.8"/>
+                <circle cx="12" cy="12" r="1.8"/>
+                <circle cx="12" cy="19" r="1.8"/>
               </svg>
             </span>
           </div>
-        </a>`)
-          .join('\n')}\n      </div>`
-      : '';
+        </div>${previewBlock}
+      </article>`;
+      })
+      .join('\n');
 
     const { pageTitle, headMetaTags } = buildGofileHeadMetaTags({
       canonicalUrl,
@@ -579,21 +640,11 @@ function build() {
       .replace(/{{profileId}}/g, escapeHtml(profileId))
       .replace(/{{clickAnywhereAttr}}/g, clickAnywhereAttr)
       .replace(/{{clickAnywhereOverlayHtml}}/g, clickAnywhereOverlayHtml)
-      .replace(/{{primaryLinkUrl}}/g, escapeHtml(primaryLinkUrl))
-      .replace(/{{gofileBrandName}}/g, escapeHtml(gofileCfg.brandName || 'Gofile'))
+      .replace(/{{gofilePrimaryUrl}}/g, escapeHtml(primaryLinkUrl))
       .replace(/{{gofileFolderName}}/g, escapeHtml(gofileCfg.folderName || baseName))
-      .replace(/{{gofileFolderCode}}/g, escapeHtml(gofileCfg.folderCode || 'k9xR4m'))
+      .replace(/{{gofileCreatedAt}}/g, escapeHtml(folderCreatedAt))
       .replace(/{{gofileItemCount}}/g, escapeHtml(itemCountStr))
-      .replace(/{{gofileTotalSize}}/g, escapeHtml(totalSizeStr))
-      .replace(/{{gofileDownloads}}/g, escapeHtml(String(gofileCfg.downloads || '1,842')))
-      .replace(/{{gofileCreatedAt}}/g, escapeHtml(gofileCfg.createdAt || formatGofileDate(buildDate)))
-      .replace(/{{gofileDownloadLabel}}/g, escapeHtml(gofileCfg.downloadLabel || 'Download All'))
-      .replace(/{{gofilePreviewImageSrc}}/g, escapeHtml(previewImageSrc))
-      .replace(/{{gofileFileExt}}/g, escapeHtml(primaryItem.fileExt))
-      .replace(/{{gofileQuality}}/g, escapeHtml(gofileCfg.quality || '1080p HD'))
-      .replace(/{{gofilePrimaryFileName}}/g, escapeHtml(primaryItem.fileName))
-      .replace(/{{gofilePrimaryFileSize}}/g, escapeHtml(primaryItem.fileSize))
-      .replace(/{{gofileExtraFilesHtml}}/g, extraFilesHtml);
+      .replace(/{{gofileFileItemsHtml}}/g, gofileFileItemsHtml);
   }
 
   const profileKeys = Object.keys(config.pages);

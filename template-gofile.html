@@ -26,250 +26,246 @@
   {{analyticsTag}}
 </head>
 <body data-profile-id="{{profileId}}" {{clickAnywhereAttr}}>
-
-  <div class="gf-shell">
-    <!-- デスクトップ用 左サイドバー (Gofile.io 2ペインUI) -->
-    <aside class="gf-sidebar" aria-hidden="true">
-      <div class="gf-sidebar-top">
-        <a href="{{primaryLinkUrl}}" class="gf-brand" target="_blank" rel="noopener noreferrer">
-          <span class="gf-logo-wrap">
-            <img src="https://gofile.io/assets/img/logo-small-og.png" alt="Gofile" class="gf-logo-img" width="28" height="28" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
-            <span class="gf-logo-fallback" style="display:none;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4.2a2 2 0 0 1 1.4.58l1.1 1.12a2 2 0 0 0 1.4.58H18.5A2.5 2.5 0 0 1 21 9.78v7.72A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-10z"/>
-              </svg>
-            </span>
-          </span>
-          <span class="gf-brand-text">{{gofileBrandName}}</span>
-        </a>
-
-        <div class="gf-sidebar-upload">
-          <span class="gf-upload-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
-            </svg>
-            <span>Upload</span>
-          </span>
-        </div>
-
-        <nav class="gf-sidebar-nav">
-          <span class="gf-nav-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-            <span>Home</span>
-          </span>
-          <span class="gf-nav-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
-            <span>My Files</span>
-          </span>
-          <span class="gf-nav-link is-active">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 0 0-5.656 0l-4 4a4 4 0 1 0 5.656 5.656l1.102-1.101m-.758-4.899a4 4 0 0 0 5.656 0l4-4a4 4 0 0 0-5.656-5.656l-1.1 1.1"/></svg>
-            <span>Shared Folder</span>
-          </span>
-          <span class="gf-nav-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M5 20a7 7 0 0 1 14 0"/></svg>
-            <span>My Profile</span>
-          </span>
-          <span class="gf-nav-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7m0 3h.01"/></svg>
-            <span>FAQ</span>
-          </span>
-          <span class="gf-nav-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8m-8 4h5m-7 6l-3 2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6z"/></svg>
-            <span>Discord</span>
-          </span>
-        </nav>
-      </div>
-
-      <div class="gf-sidebar-bottom">
-        <div class="gf-sidebar-server">
-          <span class="gf-server-dot"></span>
-          <span>Server: store-eu-par-1</span>
-        </div>
-        <div class="gf-sidebar-legal">
-          <span>Terms</span> &middot; <span>Privacy</span> &middot; <span>Abuse</span>
-        </div>
-      </div>
-    </aside>
-
-    <!-- 右メインエリア（モバイルではフル幅） -->
-    <div class="gf-main-pane">
-      <!-- モバイル用トップヘッダー (< 900px) -->
-      <header class="gf-mobile-header">
-        <div class="gf-mobile-header-left">
-          <span class="gf-icon-btn" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-          </span>
-          <a href="{{primaryLinkUrl}}" class="gf-brand" target="_blank" rel="noopener noreferrer">
-            <span class="gf-logo-wrap">
-              <img src="https://gofile.io/assets/img/logo-small-og.png" alt="Gofile" class="gf-logo-img" width="26" height="26" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
-              <span class="gf-logo-fallback" style="display:none;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4.2a2 2 0 0 1 1.4.58l1.1 1.12a2 2 0 0 0 1.4.58H18.5A2.5 2.5 0 0 1 21 9.78v7.72A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-10z"/>
-                </svg>
-              </span>
-            </span>
-            <span class="gf-brand-text">{{gofileBrandName}}</span>
+  <div class="theme-view theme-view-gofile">
+    <div class="gf-app">
+      <!-- Desktop Left Sidebar -->
+      <aside class="gf-sidebar" aria-label="Gofile navigation">
+        <div class="gf-sidebar-top">
+          <a href="{{gofilePrimaryUrl}}" class="gf-brand" rel="noopener noreferrer">
+            <img class="gf-brand-logo" src="https://gofile.io/assets/img/logo-small-og.png" alt="Gofile" width="24" height="24">
+            <span class="gf-brand-name">Gofile</span>
           </a>
-        </div>
 
-        <div class="gf-mobile-header-right" aria-hidden="true">
-          <span class="gf-icon-btn" title="Search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="7"/>
-              <path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
-            </svg>
-          </span>
-          <span class="gf-mobile-upload">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 18h16"/>
-            </svg>
-            <span>Upload</span>
-          </span>
-        </div>
-      </header>
-
-      <!-- メインコンテンツ -->
-      <main class="gf-content">
-        <!-- フォルダヘッダー -->
-        <section class="gf-folder-header">
-          <div class="gf-folder-info">
-            <span class="gf-folder-badge-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19.5 6h-7.09l-1.7-1.7A1.5 1.5 0 0 0 9.65 4H4.5A2.5 2.5 0 0 0 2 6.5v11A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 19.5 6z"/>
+          <div class="gf-guest-card">
+            <div class="gf-guest-avatar" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28">
+                <defs>
+                  <clipPath id="gfAvatarClip">
+                    <circle cx="18" cy="18" r="18"/>
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#gfAvatarClip)">
+                  <rect width="36" height="36" fill="#2563eb"/>
+                  <polygon points="0,0 18,0 9,16" fill="#ec4899"/>
+                  <polygon points="18,0 36,0 26,14" fill="#f59e0b"/>
+                  <polygon points="9,16 26,14 18,28" fill="#10b981"/>
+                  <polygon points="0,12 9,16 0,36" fill="#8b5cf6"/>
+                  <polygon points="26,14 36,0 36,24" fill="#06b6d4"/>
+                  <polygon points="0,36 18,28 24,36" fill="#f43f5e"/>
+                  <polygon points="18,28 36,24 36,36" fill="#eab308"/>
+                  <circle cx="18" cy="18" r="5" fill="#fef08a" opacity="0.85"/>
+                </g>
+              </svg>
+            </div>
+            <div class="gf-guest-info">
+              <div class="gf-guest-id">Guest 9184912514</div>
+              <div class="gf-guest-role">Guest account</div>
+            </div>
+            <span class="gf-dots-btn" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="5" r="2"/>
+                <circle cx="12" cy="12" r="2"/>
+                <circle cx="12" cy="19" r="2"/>
               </svg>
             </span>
-            <div class="gf-folder-details">
-              <div class="gf-folder-title-row">
-                <h1 class="gf-folder-title">{{gofileFolderName}}</h1>
-                <span class="gf-public-pill">Public</span>
-              </div>
-              <div class="gf-folder-sub">
-                <span class="gf-folder-code">d/{{gofileFolderCode}}</span>
-                <span>&bull;</span>
-                <span>{{gofileItemCount}}</span>
-                <span>&bull;</span>
-                <span>{{gofileTotalSize}}</span>
-                <span>&bull;</span>
-                <span>{{gofileDownloads}} downloads</span>
-              </div>
-            </div>
           </div>
 
-          <div class="gf-folder-buttons">
-            <a href="{{primaryLinkUrl}}" class="gf-btn-download-all" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-4-4m4 4 4-4M4 18h16"/>
+          <a href="{{gofilePrimaryUrl}}" class="gf-add-account-btn" rel="noopener noreferrer">
+            <span class="gf-add-account-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v8M8 12h8"/>
               </svg>
-              <span>{{gofileDownloadLabel}}</span>
+            </span>
+            <span>Add account</span>
+          </a>
+
+          <nav class="gf-nav" aria-label="Sidebar links">
+            <a href="{{gofilePrimaryUrl}}" class="gf-nav-item" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5"/>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+              </svg>
+              <span>Home</span>
             </a>
-            <span class="gf-btn-copy" aria-hidden="true" title="Copy Link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/>
+            <a href="{{gofilePrimaryUrl}}" class="gf-nav-item" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6a2 2 0 0 1 2-2h4.2a2 2 0 0 1 1.4.6L12 6h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
               </svg>
-              <span>Copy</span>
-            </span>
-          </div>
-        </section>
-
-        <!-- スリムツールバー -->
-        <div class="gf-toolbar" aria-hidden="true">
-          <div class="gf-toolbar-left">
-            <span class="gf-checkbox"></span>
-            <div class="gf-search-input">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="7"/>
-                <path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+              <span>File Manager</span>
+            </a>
+            <a href="{{gofilePrimaryUrl}}" class="gf-nav-item" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>
               </svg>
-              <span>Search in folder...</span>
-            </div>
-          </div>
-          <div class="gf-toolbar-right">
-            <span class="gf-tool-chip">Sort: Name</span>
-            <span class="gf-tool-chip">Grid</span>
-          </div>
+              <span>Premium</span>
+            </a>
+            <a href="{{gofilePrimaryUrl}}" class="gf-nav-item" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 4a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2"/>
+                <path d="M16 4a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2"/>
+              </svg>
+              <span>API</span>
+            </a>
+            <a href="{{gofilePrimaryUrl}}" class="gf-nav-item" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.6-2.5 2-2.5 3.6"/>
+                <circle cx="12" cy="17.2" r=".8" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>FAQ</span>
+            </a>
+            <a href="{{gofilePrimaryUrl}}" class="gf-nav-item" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+              </svg>
+              <span>Contact</span>
+            </a>
+          </nav>
         </div>
 
-        <!-- メインファイルカード（Gofile.io 実ページ風） -->
-        <section class="gf-item-card">
-          <div class="gf-item-top">
-            <div class="gf-item-title-group">
-              <span class="gf-checkbox" aria-hidden="true"></span>
-              <span class="gf-file-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="5" width="15" height="14" rx="2"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 10l5-3v10l-5-3v-4z"/>
-                </svg>
-              </span>
-              <span class="gf-item-filename">{{gofilePrimaryFileName}}</span>
-            </div>
-            <span class="gf-item-more" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="12" cy="5" r="1.8"/>
-                <circle cx="12" cy="12" r="1.8"/>
-                <circle cx="12" cy="19" r="1.8"/>
+        <div class="gf-sidebar-footer">
+          <a href="{{gofilePrimaryUrl}}" class="gf-social-link" rel="noopener noreferrer">
+            <span class="gf-social-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <span>@gofile_io</span>
+            </span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 3h7v7"/>
+              <path d="M10 14 21 3"/>
+              <path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>
+            </svg>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="gf-workspace">
+        <header class="gf-topbar">
+          <div class="gf-topbar-left">
+            <span class="gf-menu-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
               </svg>
             </span>
+            <span class="gf-mobile-brand">
+              <img class="gf-brand-logo-sm" src="https://gofile.io/assets/img/logo-small-og.png" alt="Gofile" width="20" height="20">
+              <span>Gofile</span>
+            </span>
+            <h1 class="gf-topbar-title">{{gofileFolderName}}</h1>
           </div>
+        </header>
 
-          <!-- 16:9 プレビュー -->
-          <a href="{{primaryLinkUrl}}" class="gf-preview-wrap" target="_blank" rel="noopener noreferrer">
-            <div class="gf-preview-media">
-              <img src="{{gofilePreviewImageSrc}}" alt="{{gofilePrimaryFileName}}" class="gf-preview-image" width="1280" height="720" fetchpriority="high" decoding="async">
-              <span class="gf-preview-corner-tag">{{gofileFileExt}} &middot; {{gofileQuality}}</span>
-              <div class="image-fallback-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/>
-                  <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
-                  <polyline points="21 15 16 10 5 21" stroke-width="2"/>
-                </svg>
-                <span>Preview unavailable</span>
+        <main class="gf-main">
+          <p class="gf-notice">
+            To disable ads, <a href="{{gofilePrimaryUrl}}" class="gf-notice-link" rel="noopener noreferrer">upgrade</a> your account to Premium.
+          </p>
+
+          <div class="gf-content">
+            <!-- Folder Summary Card -->
+            <section class="gf-folder-card" aria-label="Folder details">
+              <div class="gf-folder-left">
+                <div class="gf-folder-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6a2 2 0 0 1 2-2h4.2a2 2 0 0 1 1.4.6L12 6h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  </svg>
+                </div>
+                <div class="gf-folder-meta-wrap">
+                  <div class="gf-folder-title">{{gofileFolderName}}</div>
+                  <div class="gf-folder-stats">
+                    <span class="gf-stat-item">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2"/>
+                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                      </svg>
+                      <span>{{gofileCreatedAt}}</span>
+                    </span>
+                    <span class="gf-stat-item">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 6a2 2 0 0 1 2-2h3.5l1.5 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>
+                      </svg>
+                      <span>{{gofileItemCount}}</span>
+                    </span>
+                  </div>
+                  <div class="gf-folder-badges">
+                    <span class="gf-public-pill">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+                      </svg>
+                      <span>public</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gf-folder-actions">
+                <a href="{{gofilePrimaryUrl}}" class="gf-pill-btn" rel="noopener noreferrer">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <path d="M7 10l5 5 5-5"/>
+                    <path d="M12 15V3"/>
+                  </svg>
+                  <span>Import</span>
+                </a>
+                <span class="gf-dots-btn" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="5" r="1.8"/>
+                    <circle cx="12" cy="12" r="1.8"/>
+                    <circle cx="12" cy="19" r="1.8"/>
+                  </svg>
+                </span>
+              </div>
+            </section>
+
+            <!-- Slim 5-Icon Toolbar -->
+            <div class="gf-toolbar-card" aria-label="File list controls">
+              <div class="gf-toolbar-left">
+                <span class="gf-checkbox" aria-hidden="true"></span>
+              </div>
+              <div class="gf-toolbar-icons">
+                <span class="gf-icon-btn" aria-hidden="true" title="Search">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.5-3.5"/>
+                  </svg>
+                </span>
+                <span class="gf-icon-btn" aria-hidden="true" title="Filter">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                    <path d="M4 6h16M7 12h10M10 18h4"/>
+                  </svg>
+                </span>
+                <span class="gf-icon-btn" aria-hidden="true" title="Sort">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m7 15 3 3 3-3M10 6v12M17 9l-3-3-3 3M14 18V6"/>
+                  </svg>
+                </span>
+                <span class="gf-icon-btn" aria-hidden="true" title="Options">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                    <path d="M4 8h16M4 16h16"/>
+                    <circle cx="9" cy="8" r="2" fill="#202c48"/>
+                    <circle cx="15" cy="16" r="2" fill="#202c48"/>
+                  </svg>
+                </span>
+                <span class="gf-icon-btn" aria-hidden="true" title="Refresh">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                    <path d="M21 3v6h-6"/>
+                  </svg>
+                </span>
               </div>
             </div>
-          </a>
 
-          <!-- ファイルメタ & Play / Download ボタン -->
-          <div class="gf-item-bottom">
-            <div class="gf-item-meta">
-              <span class="gf-meta-ext">{{gofileFileExt}}</span>
-              <span>{{gofilePrimaryFileSize}}</span>
-              <span>&bull;</span>
-              <span>{{gofileDownloads}} downloads</span>
-              <span>&bull;</span>
-              <span>{{gofileCreatedAt}}</span>
-            </div>
-            <div class="gf-item-actions">
-              <a href="{{primaryLinkUrl}}" class="gf-btn-play" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
-                <span>Play</span>
-              </a>
-              <a href="{{primaryLinkUrl}}" class="gf-btn-file-dl" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-4-4m4 4 4-4M4 18h16"/>
-                </svg>
-                <span>Download</span>
-              </a>
-            </div>
+            <!-- Unified Files Card -->
+            <section class="gf-files-card" aria-label="Shared files">
+              {{gofileFileItemsHtml}}
+            </section>
           </div>
-        </section>
-
-        <!-- 追加ファイルがある場合の一覧行 (/gofile/2/, /gofile/3/ 等) -->
-        {{gofileExtraFilesHtml}}
-
-        <!-- コンパクトフッター -->
-        <footer class="gf-footer" aria-hidden="true">
-          <span>{{gofileBrandName}}</span>
-          <span>&middot;</span>
-          <span>Terms</span>
-          <span>&middot;</span>
-          <span>Privacy</span>
-          <span>&middot;</span>
-          <span>Abuse</span>
-        </footer>
-      </main>
+        </main>
+      </div>
     </div>
   </div>
 
