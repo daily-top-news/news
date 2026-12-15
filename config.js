@@ -78,15 +78,16 @@ const config = {
   // Gofile風テーマ専用設定（card / news とは分離して管理）
   // ------------------------------------------------------------------
   // 公開URL:
-  //   /gofile/          ... Gofile本家同一OGP
-  //   /gofile/1/ 〜 /10/ ... 指定ファイル数に応じてOGP＆一覧が変化 (例: /gofile/3/)
+  //   /gofile/          ... 基本 ("root · Gofile" / "1 file shared with Gofile")
+  //   /gofile/1/ 〜 /30/ ... 指定ファイル数に応じてOGP＆一覧が変化 (例: /gofile/11/)
   gofile: {
     enabled: true,
+    ogFolderName: "root",
     folderName: "続きはこちらから",
     folderCode: "k9xR4m",
     url: urls.tkl,
     previewImage: "images/links/default.png",
-    fileCounts: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    fileCounts: Array.from({ length: 30 }, (_, i) => i + 1),
     downloads: "1,842",
   },
 

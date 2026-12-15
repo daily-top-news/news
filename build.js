@@ -32,7 +32,7 @@ const SCRIPT_MAIN_PATH = path.join(ROOT_DIR, 'assets', 'js', 'main.js');
 
 const VALID_CARD_NEWS_THEMES = new Set(['card', 'news', 'random']);
 const VALID_PAGE_THEMES = new Set(['card', 'news', 'gofile', 'random']);
-const DEFAULT_GOFILE_COUNTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const DEFAULT_GOFILE_COUNTS = Array.from({ length: 30 }, (_, i) => i + 1);
 const GOFILE_SAMPLE_SIZES_MB = [48.6, 36.2, 61.4, 29.8, 54.1, 42.7, 38.5, 67.3, 31.9, 45.0];
 
 /**
@@ -239,24 +239,19 @@ function buildCardNewsHeadMetaTags({ canonicalUrl, siteTitle, ogType, ogTitle, o
 }
 
 /**
- * Gofile本家同一 OGP / Twitter Card メタタグ生成（fileCount指定時はファイル数・容量を反映）
+ * Gofile本家同一 OGP / Twitter Card メタタグ生成（実Xカード準拠: "root · Gofile" / "N files shared with Gofile"）
  */
-function buildGofileHeadMetaTags({ canonicalUrl, fileCount, totalSizeStr }) {
+function buildGofileHeadMetaTags({ canonicalUrl, fileCount, ogFolderName }) {
   const safeCanonical = escapeHtml(canonicalUrl);
-  let title = GOFILE_OFFICIAL_OGP.ogTitle;
-  let metaDescription = GOFILE_OFFICIAL_OGP.metaDescription;
-  let ogDescription = GOFILE_OFFICIAL_OGP.ogDescription;
-
-  if (typeof fileCount === 'number' && fileCount >= 1) {
-    const fileLabel = fileCount === 1 ? '1 file' : `${fileCount} files`;
-    title = `Gofile — ${fileLabel} (${totalSizeStr})`;
-    metaDescription = `${fileLabel} (${totalSizeStr}) shared via Gofile. Secure, fast and free cloud storage solution.`;
-    ogDescription = `${fileLabel} (${totalSizeStr}) — Upload and share files instantly with Gofile.`;
-  }
+  const folderLabel = (ogFolderName && String(ogFolderName).trim()) || 'root';
+  const effectiveCount = (typeof fileCount === 'number' && fileCount >= 1) ? fileCount : 1;
+  const fileLabel = effectiveCount === 1 ? '1 file' : `${effectiveCount} files`;
+  const title = `${folderLabel} · Gofile`;
+  const description = `${fileLabel} shared with Gofile`;
 
   return {
     pageTitle: escapeHtml(title),
-    headMetaTags: `<meta name="description" content="${escapeHtml(metaDescription)}">
+    headMetaTags: `<meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="${escapeHtml(GOFILE_OFFICIAL_OGP.themeColor)}">
@@ -267,7 +262,7 @@ function buildGofileHeadMetaTags({ canonicalUrl, fileCount, totalSizeStr }) {
   <meta property="og:site_name" content="${escapeHtml(GOFILE_OFFICIAL_OGP.ogSiteName)}">
   <meta property="og:locale" content="${escapeHtml(GOFILE_OFFICIAL_OGP.ogLocale)}">
   <meta property="og:title" content="${escapeHtml(title)}">
-  <meta property="og:description" content="${escapeHtml(ogDescription)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${safeCanonical}">
   <meta property="og:image" content="${escapeHtml(GOFILE_OFFICIAL_OGP.ogImage)}">
   <meta property="og:image:width" content="${escapeHtml(GOFILE_OFFICIAL_OGP.ogImageWidth)}">
@@ -278,7 +273,7 @@ function buildGofileHeadMetaTags({ canonicalUrl, fileCount, totalSizeStr }) {
   <meta name="twitter:card" content="${escapeHtml(GOFILE_OFFICIAL_OGP.twitterCard)}">
   <meta name="twitter:site" content="${escapeHtml(GOFILE_OFFICIAL_OGP.twitterSite)}">
   <meta name="twitter:title" content="${escapeHtml(title)}">
-  <meta name="twitter:description" content="${escapeHtml(ogDescription)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(GOFILE_OFFICIAL_OGP.ogImage)}">`,
   };
 }
@@ -566,7 +561,7 @@ function build() {
     const { pageTitle, headMetaTags } = buildGofileHeadMetaTags({
       canonicalUrl,
       fileCount: fileCountOverride,
-      totalSizeStr,
+      ogFolderName: gofileCfg.ogFolderName || 'root',
     });
 
     const preloadTags = previewImageSrc
